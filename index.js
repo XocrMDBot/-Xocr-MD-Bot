@@ -2,9 +2,15 @@
 import { Telegraf } from "telegraf";
 
 const token = process.env.BOT_TOKEN;
+const renderUrl = process.env.RENDER_EXTERNAL_URL;
+const port = Number(process.env.PORT || 10000);
 
 if (!token) {
-  throw new Error("BOT_TOKEN is missing. Set it in hosting environment variables.");
+  throw new Error("BOT_TOKEN is missing.");
+}
+
+if (!renderUrl) {
+  throw new Error("RENDER_EXTERNAL_URL is missing.");
 }
 
 const bot = new Telegraf(token);
@@ -39,7 +45,15 @@ bot.command("about", (ctx) => {
   ctx.reply("Xocr-MD Bot is a multi-user bot project.");
 });
 
-bot.launch();
+const domain = new URL(renderUrl).hostname;
+
+bot.launch({
+  webhook: {
+    domain,
+    port,
+    hookPath: "/telegram-webhook"
+  }
+});
 
 console.log("Xocr-MD Bot is running.");
 
