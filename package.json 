@@ -1,0 +1,17 @@
+
+{
+  "name": "xocr-md-bot",
+  "version": "1.0.0",
+  "description": "Xocr-MD multi-user WhatsApp and Telegram bot",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "^6.7.18",
+    "telegraf": "^4.16.3",
+    "pino": "^9.6.0",
+    "qrcode-terminal": "^0.15.0"
+  }
+}
